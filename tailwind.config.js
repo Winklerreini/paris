@@ -12,9 +12,9 @@ module.exports = {
       },
       colors: {
         cream: '#C5C0B8',
-        charcoal: '#1A1A1A',
-        blush: '#C9A882',
-        muted: '#6E6A64',
+        charcoal: '#2B2620',
+        blush: '#A88B6E',
+        muted: '#6B665F',
         sage: '#6B7B5E',
       },
     },

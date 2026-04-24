@@ -1,7 +1,7 @@
 /*!*************************************************************************************************************************************************************************************************************************************************************!*\
   !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[14].oneOf[12].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[14].oneOf[12].use[3]!./app/globals.css ***!
   \*************************************************************************************************************************************************************************************************************************************************************/
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500;600&display=swap');
 
 *, ::before, ::after{
   --tw-border-spacing-x: 0;
@@ -881,13 +881,13 @@ video {
 }
 .border-blush{
   --tw-border-opacity: 1;
-  border-color: rgb(201 168 130 / var(--tw-border-opacity));
+  border-color: rgb(168 139 110 / var(--tw-border-opacity));
 }
 .border-charcoal\/10{
-  border-color: rgb(26 26 26 / 0.1);
+  border-color: rgb(43 38 32 / 0.1);
 }
 .border-charcoal\/20{
-  border-color: rgb(26 26 26 / 0.2);
+  border-color: rgb(43 38 32 / 0.2);
 }
 .border-red-200{
   --tw-border-opacity: 1;
@@ -902,17 +902,17 @@ video {
 }
 .bg-blush{
   --tw-bg-opacity: 1;
-  background-color: rgb(201 168 130 / var(--tw-bg-opacity));
+  background-color: rgb(168 139 110 / var(--tw-bg-opacity));
 }
 .bg-charcoal{
   --tw-bg-opacity: 1;
-  background-color: rgb(26 26 26 / var(--tw-bg-opacity));
+  background-color: rgb(43 38 32 / var(--tw-bg-opacity));
 }
 .bg-charcoal\/0{
-  background-color: rgb(26 26 26 / 0);
+  background-color: rgb(43 38 32 / 0);
 }
 .bg-charcoal\/5{
-  background-color: rgb(26 26 26 / 0.05);
+  background-color: rgb(43 38 32 / 0.05);
 }
 .bg-cream{
   --tw-bg-opacity: 1;
@@ -1098,20 +1098,20 @@ video {
 }
 .text-blush{
   --tw-text-opacity: 1;
-  color: rgb(201 168 130 / var(--tw-text-opacity));
+  color: rgb(168 139 110 / var(--tw-text-opacity));
 }
 .text-charcoal{
   --tw-text-opacity: 1;
-  color: rgb(26 26 26 / var(--tw-text-opacity));
+  color: rgb(43 38 32 / var(--tw-text-opacity));
 }
 .text-charcoal\/30{
-  color: rgb(26 26 26 / 0.3);
+  color: rgb(43 38 32 / 0.3);
 }
 .text-charcoal\/40{
-  color: rgb(26 26 26 / 0.4);
+  color: rgb(43 38 32 / 0.4);
 }
 .text-charcoal\/60{
-  color: rgb(26 26 26 / 0.6);
+  color: rgb(43 38 32 / 0.6);
 }
 .text-cream{
   --tw-text-opacity: 1;
@@ -1125,19 +1125,19 @@ video {
 }
 .text-muted{
   --tw-text-opacity: 1;
-  color: rgb(110 106 100 / var(--tw-text-opacity));
+  color: rgb(107 102 95 / var(--tw-text-opacity));
 }
 .text-muted\/20{
-  color: rgb(110 106 100 / 0.2);
+  color: rgb(107 102 95 / 0.2);
 }
 .text-muted\/30{
-  color: rgb(110 106 100 / 0.3);
+  color: rgb(107 102 95 / 0.3);
 }
 .text-muted\/40{
-  color: rgb(110 106 100 / 0.4);
+  color: rgb(107 102 95 / 0.4);
 }
 .text-muted\/60{
-  color: rgb(110 106 100 / 0.6);
+  color: rgb(107 102 95 / 0.6);
 }
 .text-red-600{
   --tw-text-opacity: 1;
@@ -1202,8 +1202,8 @@ video {
 }
 
 :root {
-  --font-cormorant: 'Cormorant Garamond', serif;
-  --font-dm-sans: 'DM Sans', sans-serif;
+  --font-cormorant: 'Fraunces', serif;
+  --font-dm-sans: 'Inter', sans-serif;
 }
 
 * {
@@ -1216,9 +1216,10 @@ html {
 
 body {
   background-color: #C5C0B8;
-  color: #1A1A1A;
+  color: #2B2620;
   font-family: var(--font-dm-sans);
   -webkit-font-smoothing: antialiased;
+  letter-spacing: 0.01em;
 }
 
 /* Custom scrollbar */
@@ -1286,25 +1287,25 @@ body {
   animation: fadeInUp 0.5s ease forwards;
 }
 .placeholder\:text-muted\/50::-moz-placeholder{
-  color: rgb(110 106 100 / 0.5);
+  color: rgb(107 102 95 / 0.5);
 }
 .placeholder\:text-muted\/50::placeholder{
-  color: rgb(110 106 100 / 0.5);
+  color: rgb(107 102 95 / 0.5);
 }
 .hover\:border-blush:hover{
   --tw-border-opacity: 1;
-  border-color: rgb(201 168 130 / var(--tw-border-opacity));
+  border-color: rgb(168 139 110 / var(--tw-border-opacity));
 }
 .hover\:border-charcoal:hover{
   --tw-border-opacity: 1;
-  border-color: rgb(26 26 26 / var(--tw-border-opacity));
+  border-color: rgb(43 38 32 / var(--tw-border-opacity));
 }
 .hover\:bg-blush:hover{
   --tw-bg-opacity: 1;
-  background-color: rgb(201 168 130 / var(--tw-bg-opacity));
+  background-color: rgb(168 139 110 / var(--tw-bg-opacity));
 }
 .hover\:bg-charcoal\/20:hover{
-  background-color: rgb(26 26 26 / 0.2);
+  background-color: rgb(43 38 32 / 0.2);
 }
 .hover\:bg-cream:hover{
   --tw-bg-opacity: 1;
@@ -1316,11 +1317,11 @@ body {
 }
 .hover\:text-blush:hover{
   --tw-text-opacity: 1;
-  color: rgb(201 168 130 / var(--tw-text-opacity));
+  color: rgb(168 139 110 / var(--tw-text-opacity));
 }
 .hover\:text-charcoal:hover{
   --tw-text-opacity: 1;
-  color: rgb(26 26 26 / var(--tw-text-opacity));
+  color: rgb(43 38 32 / var(--tw-text-opacity));
 }
 .hover\:text-cream:hover{
   --tw-text-opacity: 1;
@@ -1334,7 +1335,7 @@ body {
 }
 .focus\:border-blush:focus{
   --tw-border-opacity: 1;
-  border-color: rgb(201 168 130 / var(--tw-border-opacity));
+  border-color: rgb(168 139 110 / var(--tw-border-opacity));
 }
 .focus\:outline-none:focus{
   outline: 2px solid transparent;
@@ -1353,7 +1354,7 @@ body {
 }
 .group:hover .group-hover\:text-blush{
   --tw-text-opacity: 1;
-  color: rgb(201 168 130 / var(--tw-text-opacity));
+  color: rgb(168 139 110 / var(--tw-text-opacity));
 }
 .group:hover .group-hover\:opacity-100{
   opacity: 1;
