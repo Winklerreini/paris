@@ -74,18 +74,11 @@ export default function AdminPage() {
           });
 
         if (uploadError) {
-          const msg = uploadError.message || '';
-          if (/bucket.*not found/i.test(msg) || /not found/i.test(msg)) {
-            throw new Error(
-              'Bild-Upload fehlgeschlagen: Der Storage-Bucket "product-images" existiert nicht. Bitte führe das supabase-setup.sql-Skript im Supabase SQL Editor aus oder erstelle den Bucket manuell und setze ihn auf "Public".'
-            );
-          }
-          if (/invalid path/i.test(msg)) {
-            throw new Error(
-              'Bild-Upload fehlgeschlagen: Ungültiger Pfad. Bitte prüfe, ob der Bucket "product-images" in Supabase existiert und auf "Public" gestellt ist.'
-            );
-          }
-          throw new Error('Bild-Upload fehlgeschlagen: ' + msg);
+          console.error('Supabase upload error:', uploadError, 'fileName:', fileName);
+          const msg = uploadError.message || JSON.stringify(uploadError);
+          throw new Error(
+            `Bild-Upload fehlgeschlagen: ${msg} (Dateiname: ${fileName})`
+          );
         }
 
         const { data: urlData } = supabase.storage
