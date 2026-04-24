@@ -49,10 +49,6 @@ export default function AdminPage() {
       let image_url = '';
 
       if (imageFile) {
-        console.log('Supabase URL in use:', process.env.NEXT_PUBLIC_SUPABASE_URL);
-        console.log('Supabase URL length:', process.env.NEXT_PUBLIC_SUPABASE_URL?.length);
-        console.log('Supabase URL char codes:',
-          Array.from(process.env.NEXT_PUBLIC_SUPABASE_URL || '').map((c) => c.charCodeAt(0)).join(','));
         const mimeToExt: Record<string, string> = {
           'image/jpeg': 'jpg',
           'image/jpg': 'jpg',
