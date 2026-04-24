@@ -52,17 +52,22 @@ export default function ProductDetail() {
     setTimeout(() => setAnimating(false), 300);
   };
 
-  const statusColors: Record<string, string> = {
-    verfügbar: 'bg-sage text-white',
-    reserviert: 'bg-blush text-white',
-    verkauft: 'bg-charcoal text-white',
+  const statusDot: Record<string, string> = {
+    verfügbar: 'bg-sage',
+    reserviert: 'bg-blush',
+    verkauft: 'bg-charcoal',
+  };
+  const statusLabel: Record<string, string> = {
+    verfügbar: 'Verfügbar',
+    reserviert: 'Reserviert',
+    verkauft: 'Verkauft',
   };
 
   if (loading) {
     return (
       <div className="min-h-screen bg-cream">
         <Header />
-        <div className="max-w-5xl mx-auto px-4 py-16 animate-pulse">
+        <div className="max-w-6xl mx-auto px-4 py-16 animate-pulse">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
             <div className="aspect-[3/4] bg-charcoal/5" />
             <div className="space-y-4">
@@ -90,28 +95,32 @@ export default function ProductDetail() {
     );
   }
 
+  const discountPercent = getDiscountPercent(product);
+  const hasDiscount = discountPercent > 0;
+
   return (
     <div className="min-h-screen bg-cream">
       <Header />
-      <main className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-16">
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-12">
         {/* Back */}
         <button
           onClick={() => router.back()}
-          className="flex items-center gap-2 text-xs text-muted hover:text-charcoal transition-colors mb-8 uppercase tracking-widest font-body"
+          className="group flex items-center gap-2 text-[11px] text-muted hover:text-charcoal transition-colors mb-10 uppercase tracking-[0.25em] font-body font-medium"
         >
-          ← Zurück
+          <span className="transition-transform group-hover:-translate-x-1">←</span>
+          Zurück
         </button>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-16">
+        <div className="grid grid-cols-1 md:grid-cols-[1.1fr_1fr] gap-10 lg:gap-20">
           {/* Image */}
-          <div className="relative aspect-[3/4] bg-white overflow-hidden">
+          <div className="relative aspect-[3/4] bg-cream overflow-hidden">
             {product.image_url ? (
               <Image
                 src={product.image_url}
                 alt={product.title}
                 fill
-                className="object-cover"
-                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-contain"
+                sizes="(max-width: 768px) 100vw, 55vw"
                 priority
               />
             ) : (
@@ -121,58 +130,67 @@ export default function ProductDetail() {
                 </svg>
               </div>
             )}
+
+            {/* Discount badge floating on image */}
+            {hasDiscount && (
+              <div className="absolute top-4 left-4 px-3 py-1.5 text-[11px] tracking-[0.2em] uppercase font-body bg-blush text-cream font-semibold">
+                −{discountPercent}%
+              </div>
+            )}
           </div>
 
           {/* Info */}
-          <div className="flex flex-col">
-            {/* Status */}
-            <span className={`inline-flex self-start px-3 py-1 text-xs tracking-widest uppercase font-body mb-4 ${statusColors[product.status]}`}>
-              {product.status}
-            </span>
+          <div className="flex flex-col pt-2">
+            {/* Eyebrow */}
+            <p className="text-[11px] tracking-[0.3em] uppercase text-muted font-body font-medium mb-4">
+              {product.category} <span className="text-muted/50 mx-1">/</span> {product.gender}
+            </p>
 
-            <h1 className="font-display text-4xl sm:text-5xl font-light text-charcoal leading-tight mb-2">
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-medium text-charcoal leading-[0.95] mb-6 tracking-tight">
               {product.title}
             </h1>
 
-            {(() => {
-              const discountPercent = getDiscountPercent(product);
-              const hasDiscount = discountPercent > 0;
-              return (
-                <div className="flex items-baseline gap-3 mt-2 mb-6 flex-wrap">
-                  <p className={`font-body text-3xl font-light ${hasDiscount ? 'text-blush' : 'text-charcoal'}`}>
-                    {formatEuro(product.price)}
-                  </p>
-                  {hasDiscount && product.original_price && (
-                    <>
-                      <p className="font-body text-lg text-muted line-through">
-                        {formatEuro(product.original_price)}
-                      </p>
-                      <span className="px-2 py-0.5 text-[11px] tracking-widest uppercase font-body bg-blush text-cream font-semibold">
-                        −{discountPercent}%
-                      </span>
-                    </>
-                  )}
-                </div>
-              );
-            })()}
+            {/* Price */}
+            <div className="flex items-baseline gap-3 mb-6 flex-wrap">
+              <p className={`font-display text-3xl sm:text-4xl font-medium ${hasDiscount ? 'text-blush' : 'text-charcoal'}`}>
+                {formatEuro(product.price)}
+              </p>
+              {hasDiscount && product.original_price && (
+                <p className="font-body text-base text-muted line-through">
+                  {formatEuro(product.original_price)}
+                </p>
+              )}
+            </div>
 
-            <p className="font-body text-sm text-muted leading-relaxed mb-8">
-              {product.description}
-            </p>
+            {/* Status pill */}
+            <div className="flex items-center gap-2 mb-8">
+              <span className={`w-2 h-2 rounded-full ${statusDot[product.status]}`} />
+              <span className="text-[11px] tracking-[0.25em] uppercase font-body font-medium text-charcoal/80">
+                {statusLabel[product.status]}
+              </span>
+            </div>
 
-            {/* Details grid */}
-            <div className="grid grid-cols-2 gap-4 border-t border-charcoal/10 pt-6 mb-8">
-              {[
-                { label: 'Größe', value: product.size },
-                { label: 'Kategorie', value: product.category },
-                { label: 'Geschlecht', value: product.gender },
-                { label: 'Zustand', value: product.condition },
-              ].map(({ label, value }) => (
-                <div key={label}>
-                  <p className="text-xs text-muted/60 uppercase tracking-widest font-body mb-1">{label}</p>
-                  <p className="text-sm text-charcoal font-body font-medium">{value}</p>
-                </div>
-              ))}
+            {product.description && (
+              <p className="font-body text-[15px] text-charcoal/70 leading-relaxed mb-10 max-w-md">
+                {product.description}
+              </p>
+            )}
+
+            {/* Details */}
+            <div className="border-t border-charcoal/15 pt-6 mb-10">
+              <dl className="grid grid-cols-2 gap-y-5 gap-x-6">
+                {[
+                  { label: 'Größe', value: product.size },
+                  { label: 'Zustand', value: product.condition },
+                  { label: 'Kategorie', value: product.category },
+                  { label: 'Geschlecht', value: product.gender },
+                ].map(({ label, value }) => (
+                  <div key={label}>
+                    <dt className="text-[10px] text-muted uppercase tracking-[0.25em] font-body mb-1.5">{label}</dt>
+                    <dd className="text-sm text-charcoal font-body font-medium">{value}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
 
             {/* Actions */}
@@ -182,19 +200,19 @@ export default function ProductDetail() {
                   href={`https://instagram.com/paris.noir`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 flex items-center justify-center gap-2 bg-charcoal text-cream py-4 text-xs tracking-widest uppercase font-body hover:bg-blush transition-colors duration-300"
+                  className="flex-1 flex items-center justify-center gap-2 bg-charcoal text-cream py-4 text-[11px] tracking-[0.25em] uppercase font-body font-medium hover:bg-blush transition-colors duration-300"
                 >
                   <InstagramIcon />
-                  Auf Instagram anfragen
+                  DM auf Instagram
                 </a>
               )}
 
               <button
                 onClick={toggleLike}
-                className={`flex items-center justify-center gap-2 py-4 px-6 text-xs tracking-widest uppercase font-body border transition-colors ${
+                className={`flex items-center justify-center gap-2 py-4 px-6 text-[11px] tracking-[0.25em] uppercase font-body font-medium border transition-colors ${
                   liked
-                    ? 'border-rose-400 text-rose-500 bg-rose-50'
-                    : 'border-charcoal/20 text-charcoal hover:border-charcoal'
+                    ? 'border-blush text-blush bg-blush/5'
+                    : 'border-charcoal/30 text-charcoal hover:border-charcoal'
                 }`}
               >
                 <svg
@@ -205,7 +223,7 @@ export default function ProductDetail() {
                 >
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
                 </svg>
-                {liked ? 'Favorit' : 'Merken'}
+                {liked ? 'Gemerkt' : 'Merken'}
               </button>
             </div>
 
@@ -213,7 +231,7 @@ export default function ProductDetail() {
               <p className="mt-4 text-xs text-muted font-body text-center">
                 {product.status === 'verkauft'
                   ? 'Dieses Stück wurde bereits verkauft.'
-                  : 'Dieses Stück ist aktuell reserviert. Bei Interesse trotzdem melden!'}
+                  : 'Aktuell reserviert — bei Interesse trotzdem melden.'}
               </p>
             )}
           </div>
