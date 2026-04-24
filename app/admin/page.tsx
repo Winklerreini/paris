@@ -1,31 +1,55 @@
 'use client';
 
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { supabase } from '@/lib/supabase';
+import { supabase, type Product } from '@/lib/supabase';
 
 const CATEGORIES = ['Oberteile', 'Hosen', 'Kleider', 'Röcke', 'Jacken', 'Mäntel', 'Schuhe', 'Accessoires', 'Sportswear', 'Sonstiges'];
-const SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL', '34', '36', '38', '40', '42', '44', '46', '36 (Schuhe)', '37', '38', '39', '40', '41', '42'];
+const SIZES = [
+  'XS', 'S', 'M', 'L', 'XL', 'XXL',
+  '34', '36', '38', '40', '42', '44', '46',
+  'Schuhe 36', 'Schuhe 37', 'Schuhe 38', 'Schuhe 39', 'Schuhe 40', 'Schuhe 41', 'Schuhe 42', 'Schuhe 43', 'Schuhe 44', 'Schuhe 45',
+];
+
+const EMPTY_FORM = {
+  title: '',
+  description: '',
+  price: '',
+  size: '',
+  category: '',
+  gender: 'Unisex',
+  condition: 'Gebraucht',
+  status: 'verfügbar',
+};
 
 export default function AdminPage() {
-  const router = useRouter();
   const [uploading, setUploading] = useState(false);
-  const [success, setSuccess] = useState(false);
+  const [success, setSuccess] = useState('');
   const [error, setError] = useState('');
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [imageFile, setImageFile] = useState<File | null>(null);
+  const [form, setForm] = useState(EMPTY_FORM);
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [existingImageUrl, setExistingImageUrl] = useState<string>('');
 
-  const [form, setForm] = useState({
-    title: '',
-    description: '',
-    price: '',
-    size: '',
-    category: '',
-    gender: 'Unisex',
-    condition: 'Gebraucht',
-    status: 'verfügbar',
-  });
+  const [products, setProducts] = useState<Product[]>([]);
+  const [productsLoading, setProductsLoading] = useState(true);
+
+  useEffect(() => {
+    fetchProducts();
+  }, []);
+
+  async function fetchProducts() {
+    setProductsLoading(true);
+    const { data, error: fetchError } = await supabase
+      .from('products')
+      .select('*')
+      .order('created_at', { ascending: false });
+    if (!fetchError && data) {
+      setProducts(data as Product[]);
+    }
+    setProductsLoading(false);
+  }
 
   function handleChange(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -40,13 +64,59 @@ export default function AdminPage() {
     reader.readAsDataURL(file);
   }
 
+  function startEdit(product: Product) {
+    setEditingId(product.id);
+    setForm({
+      title: product.title || '',
+      description: product.description || '',
+      price: String(product.price ?? ''),
+      size: product.size || '',
+      category: product.category || '',
+      gender: product.gender || 'Unisex',
+      condition: product.condition || 'Gebraucht',
+      status: product.status || 'verfügbar',
+    });
+    setExistingImageUrl(product.image_url || '');
+    setImagePreview(product.image_url || null);
+    setImageFile(null);
+    setError('');
+    setSuccess('');
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  function cancelEdit() {
+    setEditingId(null);
+    setForm(EMPTY_FORM);
+    setImagePreview(null);
+    setImageFile(null);
+    setExistingImageUrl('');
+    setError('');
+  }
+
+  async function handleDelete(product: Product) {
+    if (!confirm(`Produkt "${product.title}" wirklich löschen?`)) return;
+    setError('');
+    const { error: deleteError } = await supabase.from('products').delete().eq('id', product.id);
+    if (deleteError) {
+      setError('Löschen fehlgeschlagen: ' + deleteError.message);
+      return;
+    }
+    if (editingId === product.id) cancelEdit();
+    setSuccess('Produkt gelöscht.');
+    setTimeout(() => setSuccess(''), 3000);
+    fetchProducts();
+  }
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError('');
+    setSuccess('');
     setUploading(true);
 
     try {
-      let image_url = '';
+      let image_url = existingImageUrl;
 
       if (imageFile) {
         const mimeToExt: Record<string, string> = {
@@ -74,11 +144,7 @@ export default function AdminPage() {
           });
 
         if (uploadError) {
-          console.error('Supabase upload error:', uploadError, 'fileName:', fileName);
-          const msg = uploadError.message || JSON.stringify(uploadError);
-          throw new Error(
-            `Bild-Upload fehlgeschlagen: ${msg} (Dateiname: ${fileName})`
-          );
+          throw new Error('Bild-Upload fehlgeschlagen: ' + (uploadError.message || 'Unbekannter Fehler'));
         }
 
         const { data: urlData } = supabase.storage
@@ -87,27 +153,38 @@ export default function AdminPage() {
         image_url = urlData.publicUrl;
       }
 
-      const { error: insertError } = await supabase.from('products').insert([
-        {
-          title: form.title,
-          description: form.description,
-          price: parseFloat(form.price),
-          size: form.size,
-          category: form.category,
-          gender: form.gender,
-          condition: form.condition,
-          status: form.status,
-          image_url,
-        },
-      ]);
+      const payload = {
+        title: form.title,
+        description: form.description,
+        price: parseFloat(form.price),
+        size: form.size,
+        category: form.category,
+        gender: form.gender,
+        condition: form.condition,
+        status: form.status,
+        image_url,
+      };
 
-      if (insertError) throw new Error('Daten-Upload fehlgeschlagen: ' + insertError.message);
+      if (editingId) {
+        const { error: updateError } = await supabase
+          .from('products')
+          .update(payload)
+          .eq('id', editingId);
+        if (updateError) throw new Error('Aktualisierung fehlgeschlagen: ' + updateError.message);
+        setSuccess('Produkt erfolgreich aktualisiert.');
+        cancelEdit();
+      } else {
+        const { error: insertError } = await supabase.from('products').insert([payload]);
+        if (insertError) throw new Error('Daten-Upload fehlgeschlagen: ' + insertError.message);
+        setSuccess('Produkt erfolgreich hochgeladen. Es erscheint jetzt in der Galerie.');
+        setForm(EMPTY_FORM);
+        setImagePreview(null);
+        setImageFile(null);
+        setExistingImageUrl('');
+      }
 
-      setSuccess(true);
-      setForm({ title: '', description: '', price: '', size: '', category: '', gender: 'Unisex', condition: 'Gebraucht', status: 'verfügbar' });
-      setImagePreview(null);
-      setImageFile(null);
-      setTimeout(() => setSuccess(false), 4000);
+      setTimeout(() => setSuccess(''), 4000);
+      fetchProducts();
     } catch (err: any) {
       setError(err.message || 'Unbekannter Fehler');
     } finally {
@@ -121,6 +198,8 @@ export default function AdminPage() {
     placeholder:text-muted/50
   `;
   const labelClass = 'block text-xs uppercase tracking-widest text-muted font-body mb-1.5';
+
+  const isEditing = editingId !== null;
 
   return (
     <div className="min-h-screen bg-cream">
@@ -137,11 +216,24 @@ export default function AdminPage() {
       </header>
 
       <main className="max-w-2xl mx-auto px-4 py-10">
-        <h1 className="font-display text-4xl font-light text-charcoal mb-2">
-          Neues Produkt
-        </h1>
+        <div className="flex items-baseline justify-between mb-2">
+          <h1 className="font-display text-4xl font-light text-charcoal">
+            {isEditing ? 'Produkt bearbeiten' : 'Neues Produkt'}
+          </h1>
+          {isEditing && (
+            <button
+              type="button"
+              onClick={cancelEdit}
+              className="text-xs uppercase tracking-widest text-muted hover:text-charcoal transition-colors font-body"
+            >
+              Abbrechen
+            </button>
+          )}
+        </div>
         <p className="text-sm text-muted font-body mb-10">
-          Fülle alle Felder aus. Das Produkt erscheint sofort in der Galerie.
+          {isEditing
+            ? 'Ändere die Felder und speichere die Änderungen. Lass das Bild leer, um das aktuelle zu behalten.'
+            : 'Fülle alle Felder aus. Das Produkt erscheint sofort in der Galerie.'}
         </p>
 
         {/* Success */}
@@ -150,7 +242,7 @@ export default function AdminPage() {
             <svg className="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
             </svg>
-            Produkt erfolgreich hochgeladen! Es erscheint jetzt in der Galerie.
+            {success}
           </div>
         )}
 
@@ -164,7 +256,9 @@ export default function AdminPage() {
         <form onSubmit={handleSubmit} className="space-y-6">
           {/* Image Upload */}
           <div>
-            <label className={labelClass}>Produktbild *</label>
+            <label className={labelClass}>
+              Produktbild {isEditing ? '' : '*'}
+            </label>
             <div
               className={`relative border-2 border-dashed transition-colors cursor-pointer ${
                 imagePreview ? 'border-blush' : 'border-charcoal/20 hover:border-blush'
@@ -297,13 +391,86 @@ export default function AdminPage() {
                   <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                   <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
                 </svg>
-                Wird hochgeladen...
+                {isEditing ? 'Wird gespeichert...' : 'Wird hochgeladen...'}
               </>
             ) : (
-              'Produkt veröffentlichen'
+              isEditing ? 'Änderungen speichern' : 'Produkt veröffentlichen'
             )}
           </button>
         </form>
+
+        {/* Existing products list */}
+        <section className="mt-16">
+          <div className="flex items-baseline justify-between mb-6">
+            <h2 className="font-display text-2xl font-light text-charcoal">
+              Bestehende Produkte
+            </h2>
+            <span className="text-xs uppercase tracking-widest text-muted font-body">
+              {products.length} {products.length === 1 ? 'Artikel' : 'Artikel'}
+            </span>
+          </div>
+
+          {productsLoading ? (
+            <p className="text-sm text-muted font-body">Lade Produkte...</p>
+          ) : products.length === 0 ? (
+            <p className="text-sm text-muted font-body">
+              Noch keine Produkte vorhanden. Lade dein erstes Produkt mit dem Formular oben hoch.
+            </p>
+          ) : (
+            <ul className="space-y-3">
+              {products.map((product) => {
+                const isEditingThis = editingId === product.id;
+                return (
+                  <li
+                    key={product.id}
+                    className={`flex items-center gap-4 bg-white border p-3 transition-colors ${
+                      isEditingThis ? 'border-blush' : 'border-charcoal/10'
+                    }`}
+                  >
+                    <div className="w-16 h-16 flex-shrink-0 bg-cream overflow-hidden">
+                      {product.image_url ? (
+                        <img
+                          src={product.image_url}
+                          alt={product.title}
+                          className="w-full h-full object-cover"
+                        />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center text-muted/40 text-xs">
+                          —
+                        </div>
+                      )}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="font-body text-sm text-charcoal truncate">
+                        {product.title}
+                      </p>
+                      <p className="text-xs text-muted font-body mt-0.5">
+                        {product.price?.toFixed(2)} € · {product.size} · {product.category} ·{' '}
+                        <span className="capitalize">{product.status}</span>
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-2 flex-shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => startEdit(product)}
+                        className="text-xs uppercase tracking-widest font-body text-charcoal border border-charcoal/20 px-3 py-2 hover:border-blush hover:text-blush transition-colors"
+                      >
+                        Bearbeiten
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleDelete(product)}
+                        className="text-xs uppercase tracking-widest font-body text-red-600 border border-red-200 px-3 py-2 hover:bg-red-50 transition-colors"
+                      >
+                        Löschen
+                      </button>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </section>
       </main>
     </div>
   );
