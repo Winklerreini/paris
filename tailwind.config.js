@@ -11,10 +11,10 @@ module.exports = {
         body: ['var(--font-dm-sans)', 'sans-serif'],
       },
       colors: {
-        cream: '#F5F0E8',
+        cream: '#C5C0B8',
         charcoal: '#1A1A1A',
         blush: '#C9A882',
-        muted: '#8A8A8A',
+        muted: '#6E6A64',
         sage: '#6B7B5E',
       },
     },

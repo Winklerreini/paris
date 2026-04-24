@@ -916,10 +916,10 @@ video {
 }
 .bg-cream{
   --tw-bg-opacity: 1;
-  background-color: rgb(245 240 232 / var(--tw-bg-opacity));
+  background-color: rgb(197 192 184 / var(--tw-bg-opacity));
 }
 .bg-cream\/90{
-  background-color: rgb(245 240 232 / 0.9);
+  background-color: rgb(197 192 184 / 0.9);
 }
 .bg-red-50{
   --tw-bg-opacity: 1;
@@ -1115,29 +1115,29 @@ video {
 }
 .text-cream{
   --tw-text-opacity: 1;
-  color: rgb(245 240 232 / var(--tw-text-opacity));
+  color: rgb(197 192 184 / var(--tw-text-opacity));
 }
 .text-cream\/20{
-  color: rgb(245 240 232 / 0.2);
+  color: rgb(197 192 184 / 0.2);
 }
 .text-cream\/40{
-  color: rgb(245 240 232 / 0.4);
+  color: rgb(197 192 184 / 0.4);
 }
 .text-muted{
   --tw-text-opacity: 1;
-  color: rgb(138 138 138 / var(--tw-text-opacity));
+  color: rgb(110 106 100 / var(--tw-text-opacity));
 }
 .text-muted\/20{
-  color: rgb(138 138 138 / 0.2);
+  color: rgb(110 106 100 / 0.2);
 }
 .text-muted\/30{
-  color: rgb(138 138 138 / 0.3);
+  color: rgb(110 106 100 / 0.3);
 }
 .text-muted\/40{
-  color: rgb(138 138 138 / 0.4);
+  color: rgb(110 106 100 / 0.4);
 }
 .text-muted\/60{
-  color: rgb(138 138 138 / 0.6);
+  color: rgb(110 106 100 / 0.6);
 }
 .text-red-600{
   --tw-text-opacity: 1;
@@ -1215,7 +1215,7 @@ html {
 }
 
 body {
-  background-color: #F5F0E8;
+  background-color: #C5C0B8;
   color: #1A1A1A;
   font-family: var(--font-dm-sans);
   -webkit-font-smoothing: antialiased;
@@ -1226,7 +1226,7 @@ body {
   width: 4px;
 }
 ::-webkit-scrollbar-track {
-  background: #F5F0E8;
+  background: #C5C0B8;
 }
 ::-webkit-scrollbar-thumb {
   background: #C9A882;
@@ -1286,10 +1286,10 @@ body {
   animation: fadeInUp 0.5s ease forwards;
 }
 .placeholder\:text-muted\/50::-moz-placeholder{
-  color: rgb(138 138 138 / 0.5);
+  color: rgb(110 106 100 / 0.5);
 }
 .placeholder\:text-muted\/50::placeholder{
-  color: rgb(138 138 138 / 0.5);
+  color: rgb(110 106 100 / 0.5);
 }
 .hover\:border-blush:hover{
   --tw-border-opacity: 1;
@@ -1308,7 +1308,7 @@ body {
 }
 .hover\:bg-cream:hover{
   --tw-bg-opacity: 1;
-  background-color: rgb(245 240 232 / var(--tw-bg-opacity));
+  background-color: rgb(197 192 184 / var(--tw-bg-opacity));
 }
 .hover\:bg-red-50:hover{
   --tw-bg-opacity: 1;
@@ -1324,7 +1324,7 @@ body {
 }
 .hover\:text-cream:hover{
   --tw-text-opacity: 1;
-  color: rgb(245 240 232 / var(--tw-text-opacity));
+  color: rgb(197 192 184 / var(--tw-text-opacity));
 }
 .hover\:underline:hover{
   text-decoration-line: underline;
