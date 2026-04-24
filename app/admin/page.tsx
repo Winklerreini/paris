@@ -49,13 +49,44 @@ export default function AdminPage() {
       let image_url = '';
 
       if (imageFile) {
-        const ext = imageFile.name.split('.').pop();
-        const fileName = `${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+        const mimeToExt: Record<string, string> = {
+          'image/jpeg': 'jpg',
+          'image/jpg': 'jpg',
+          'image/png': 'png',
+          'image/webp': 'webp',
+          'image/gif': 'gif',
+          'image/heic': 'heic',
+          'image/heif': 'heif',
+        };
+        const rawExt = (imageFile.name.includes('.')
+          ? imageFile.name.split('.').pop() || ''
+          : ''
+        ).toLowerCase().replace(/[^a-z0-9]/g, '');
+        const safeExt = mimeToExt[imageFile.type] || (rawExt && rawExt.length <= 5 ? rawExt : 'jpg');
+        const fileName = `${Date.now()}-${Math.random().toString(36).slice(2, 10)}.${safeExt}`;
+
         const { error: uploadError } = await supabase.storage
           .from('product-images')
-          .upload(fileName, imageFile, { cacheControl: '3600', upsert: false });
+          .upload(fileName, imageFile, {
+            cacheControl: '3600',
+            upsert: false,
+            contentType: imageFile.type || undefined,
+          });
 
-        if (uploadError) throw new Error('Bild-Upload fehlgeschlagen: ' + uploadError.message);
+        if (uploadError) {
+          const msg = uploadError.message || '';
+          if (/bucket.*not found/i.test(msg) || /not found/i.test(msg)) {
+            throw new Error(
+              'Bild-Upload fehlgeschlagen: Der Storage-Bucket "product-images" existiert nicht. Bitte führe das supabase-setup.sql-Skript im Supabase SQL Editor aus oder erstelle den Bucket manuell und setze ihn auf "Public".'
+            );
+          }
+          if (/invalid path/i.test(msg)) {
+            throw new Error(
+              'Bild-Upload fehlgeschlagen: Ungültiger Pfad. Bitte prüfe, ob der Bucket "product-images" in Supabase existiert und auf "Public" gestellt ist.'
+            );
+          }
+          throw new Error('Bild-Upload fehlgeschlagen: ' + msg);
+        }
 
         const { data: urlData } = supabase.storage
           .from('product-images')
