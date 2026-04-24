@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Mainzer Fashion',
-  description: 'Kuratierte Mode – entdecke einzigartige Kleidungsstücke',
+  title: 'PARIS NOIR — Pièces Rares',
+  description: 'Pièces rares. Édition limitée. Curated clothing from the Paris underground.',
 };
 
 export default function RootLayout({

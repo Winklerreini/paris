@@ -161,7 +161,7 @@ export default function ProductDetail() {
             <div className="flex flex-col sm:flex-row gap-3 mt-auto">
               {product.status === 'verfügbar' && (
                 <a
-                  href={`https://instagram.com/mainzer.fashion`}
+                  href={`https://instagram.com/paris.noir`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex-1 flex items-center justify-center gap-2 bg-charcoal text-cream py-4 text-xs tracking-widest uppercase font-body hover:bg-blush transition-colors duration-300"

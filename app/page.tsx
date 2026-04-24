@@ -45,17 +45,18 @@ export default function Home() {
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
         {/* Hero */}
-        <div className="mb-10 border-b border-charcoal/10 pb-8">
-          <p className="font-display text-sm tracking-[0.3em] uppercase text-blush mb-2">
-            Kuratierte Kollektion
+        <div className="mb-10 border-b border-charcoal/15 pb-10">
+          <p className="font-body text-[11px] tracking-[0.4em] uppercase text-blush mb-3 font-semibold">
+            Édition Limitée — No. 01
           </p>
-          <h1 className="font-display text-5xl sm:text-7xl font-light text-charcoal leading-none">
-            Mode mit
+          <h1 className="font-display text-6xl sm:text-8xl font-medium text-charcoal leading-[0.9] tracking-tight">
+            Pièces
             <br />
-            <span className="italic text-blush">Geschichte</span>
+            <span className="italic font-normal text-blush">Rares.</span>
           </h1>
-          <p className="mt-4 font-body text-sm text-muted max-w-md leading-relaxed">
-            Entdecke einzigartige Kleidungsstücke. Bei Interesse einfach auf Instagram schreiben.
+          <p className="mt-6 font-body text-sm text-muted max-w-md leading-relaxed">
+            Handverlesene Stücke aus dem Pariser Underground. Kein Webshop —
+            Anfragen nur per DM.
           </p>
         </div>
 
@@ -112,21 +113,21 @@ export default function Home() {
       </main>
 
       {/* Footer */}
-      <footer className="mt-20 border-t border-charcoal/10 py-8 px-4">
+      <footer className="mt-20 border-t border-charcoal/15 py-8 px-4">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-          <span className="font-display text-lg tracking-[0.15em] text-charcoal/40">
-            MAINZER FASHION
+          <span className="font-display text-lg tracking-[0.2em] text-charcoal/50 font-semibold">
+            PARIS <span className="italic font-normal">noir</span>
           </span>
           <a
-            href="https://instagram.com/mainzer.fashion"
+            href="https://instagram.com/paris.noir"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs text-muted hover:text-blush transition-colors font-body tracking-widest uppercase"
+            className="text-[11px] text-muted hover:text-blush transition-colors font-body tracking-[0.25em] uppercase font-medium"
           >
-            @mainzer.fashion
+            @paris.noir
           </a>
-          <p className="text-xs text-muted/60 font-body">
-            Kein Webshop – Anfragen nur via Instagram
+          <p className="text-[11px] text-muted/70 font-body tracking-wider uppercase">
+            DM only — No webshop
           </p>
         </div>
       </footer>

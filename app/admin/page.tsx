@@ -212,7 +212,7 @@ export default function AdminPage() {
           <span className="text-cream/20">|</span>
           <span className="font-display text-xl tracking-[0.15em]">Admin</span>
         </div>
-        <span className="text-xs text-cream/40 uppercase tracking-widest">Mainzer Fashion</span>
+        <span className="text-xs text-cream/40 uppercase tracking-widest">PARIS noir</span>
       </header>
 
       <main className="max-w-2xl mx-auto px-4 py-10">

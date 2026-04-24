@@ -1,11 +1,11 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --font-cormorant: 'Fraunces', serif;
+  --font-cormorant: 'Playfair Display', serif;
   --font-dm-sans: 'Inter', sans-serif;
 }
 
@@ -18,8 +18,8 @@ html {
 }
 
 body {
-  background-color: #C5C0B8;
-  color: #2B2620;
+  background-color: #BDB8B0;
+  color: #0F0E0C;
   font-family: var(--font-dm-sans);
   -webkit-font-smoothing: antialiased;
   letter-spacing: 0.01em;
@@ -30,10 +30,10 @@ body {
   width: 4px;
 }
 ::-webkit-scrollbar-track {
-  background: #C5C0B8;
+  background: #BDB8B0;
 }
 ::-webkit-scrollbar-thumb {
-  background: #C9A882;
+  background: #6B1818;
   border-radius: 2px;
 }
 

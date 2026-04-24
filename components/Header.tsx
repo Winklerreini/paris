@@ -9,42 +9,42 @@ export default function Header() {
   return (
     <>
       {/* Instagram Banner */}
-      <div className="bg-charcoal text-cream text-center py-2.5 px-4 text-xs tracking-widest uppercase font-body">
-        <span className="opacity-70">Interesse? </span>
+      <div className="bg-charcoal text-cream text-center py-2.5 px-4 text-[11px] tracking-[0.25em] uppercase font-body font-medium">
+        <span className="opacity-60">Édition Limitée — </span>
         <a
-          href="https://instagram.com/mainzer.fashion"
+          href="https://instagram.com/paris.noir"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-blush hover:text-cream transition-colors duration-200 font-medium"
+          className="text-blush hover:text-cream transition-colors duration-200"
         >
-          @mainzer.fashion auf Instagram schreiben ↗
+          DM @paris.noir ↗
         </a>
       </div>
 
       {/* Main Header */}
-      <header className="sticky top-0 z-50 bg-cream border-b border-charcoal/10">
+      <header className="sticky top-0 z-50 bg-cream border-b border-charcoal/15">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex items-center justify-between h-16">
             {/* Logo */}
-            <Link href="/" className="flex items-center gap-2">
-              <span className="font-display text-2xl font-light tracking-[0.15em] text-charcoal">
-                MAINZER
+            <Link href="/" className="flex items-baseline gap-2">
+              <span className="font-display text-2xl font-semibold tracking-[0.2em] text-charcoal">
+                PARIS
               </span>
-              <span className="text-blush font-display text-2xl font-light tracking-[0.15em]">
-                FASHION
+              <span className="text-blush font-display italic text-2xl font-medium tracking-[0.05em]">
+                noir
               </span>
             </Link>
 
             {/* Nav links (desktop) */}
             <nav className="hidden md:flex items-center gap-8">
-              <Link href="/" className="text-xs tracking-widest uppercase text-charcoal/60 hover:text-charcoal transition-colors">
-                Kollektion
+              <Link href="/" className="text-[11px] tracking-[0.25em] uppercase text-charcoal/70 hover:text-charcoal transition-colors font-medium">
+                Collection
               </Link>
               <a
-                href="https://instagram.com/mainzer.fashion"
+                href="https://instagram.com/paris.noir"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 bg-charcoal text-cream px-4 py-2 text-xs tracking-widest uppercase hover:bg-blush transition-colors duration-300"
+                className="flex items-center gap-2 bg-charcoal text-cream px-4 py-2 text-[11px] tracking-[0.25em] uppercase hover:bg-blush transition-colors duration-300 font-medium"
               >
                 <InstagramIcon />
                 Instagram
@@ -64,15 +64,15 @@ export default function Header() {
 
         {/* Mobile menu */}
         {menuOpen && (
-          <div className="md:hidden border-t border-charcoal/10 bg-cream py-4 px-4">
+          <div className="md:hidden border-t border-charcoal/15 bg-cream py-4 px-4">
             <a
-              href="https://instagram.com/mainzer.fashion"
+              href="https://instagram.com/paris.noir"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 text-sm text-charcoal hover:text-blush transition-colors py-2"
             >
               <InstagramIcon />
-              @mainzer.fashion
+              @paris.noir
             </a>
           </div>
         )}
