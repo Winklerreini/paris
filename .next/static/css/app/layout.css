@@ -614,8 +614,14 @@ video {
 .mb-8{
   margin-bottom: 2rem;
 }
+.ml-1{
+  margin-left: 0.25rem;
+}
 .mt-0\.5{
   margin-top: 0.125rem;
+}
+.mt-1{
+  margin-top: 0.25rem;
 }
 .mt-16{
   margin-top: 4rem;
@@ -975,6 +981,10 @@ video {
   padding-left: 1.5rem;
   padding-right: 1.5rem;
 }
+.py-0\.5{
+  padding-top: 0.125rem;
+  padding-bottom: 0.125rem;
+}
 .py-1{
   padding-top: 0.25rem;
   padding-bottom: 0.25rem;
@@ -1196,6 +1206,9 @@ video {
 }
 .underline{
   text-decoration-line: underline;
+}
+.line-through{
+  text-decoration-line: line-through;
 }
 .underline-offset-2{
   text-underline-offset: 2px;

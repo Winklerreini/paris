@@ -21,6 +21,7 @@ export type Product = {
   title: string;
   description: string;
   price: number;
+  original_price: number | null;
   size: string;
   category: string;
   gender: 'Herr' | 'Dame' | 'Unisex';
@@ -29,3 +30,12 @@ export type Product = {
   image_url: string;
   created_at: string;
 };
+
+export function getDiscountPercent(product: Pick<Product, 'price' | 'original_price'>): number {
+  if (!product.original_price || product.original_price <= product.price) return 0;
+  return Math.round((1 - product.price / product.original_price) * 100);
+}
+
+export function formatEuro(value: number): string {
+  return value.toFixed(2).replace('.', ',') + ' €';
+}

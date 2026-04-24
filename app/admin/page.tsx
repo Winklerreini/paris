@@ -15,6 +15,7 @@ const EMPTY_FORM = {
   title: '',
   description: '',
   price: '',
+  original_price: '',
   size: '',
   category: '',
   gender: 'Unisex',
@@ -70,6 +71,7 @@ export default function AdminPage() {
       title: product.title || '',
       description: product.description || '',
       price: String(product.price ?? ''),
+      original_price: product.original_price != null ? String(product.original_price) : '',
       size: product.size || '',
       category: product.category || '',
       gender: product.gender || 'Unisex',
@@ -153,10 +155,18 @@ export default function AdminPage() {
         image_url = urlData.publicUrl;
       }
 
+      const parsedOriginal = form.original_price.trim() === '' ? null : parseFloat(form.original_price);
+      const parsedPrice = parseFloat(form.price);
+
+      if (parsedOriginal !== null && (isNaN(parsedOriginal) || parsedOriginal <= parsedPrice)) {
+        throw new Error('Originalpreis muss höher sein als der aktuelle Preis (oder leer lassen).');
+      }
+
       const payload = {
         title: form.title,
         description: form.description,
-        price: parseFloat(form.price),
+        price: parsedPrice,
+        original_price: parsedOriginal,
         size: form.size,
         category: form.category,
         gender: form.gender,
@@ -318,20 +328,38 @@ export default function AdminPage() {
             />
           </div>
 
-          {/* Price */}
-          <div>
-            <label className={labelClass}>Preis (€) *</label>
-            <input
-              type="number"
-              name="price"
-              value={form.price}
-              onChange={handleChange}
-              required
-              min="0"
-              step="0.01"
-              placeholder="29.00"
-              className={inputClass}
-            />
+          {/* Price + Original price */}
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className={labelClass}>Preis (€) *</label>
+              <input
+                type="number"
+                name="price"
+                value={form.price}
+                onChange={handleChange}
+                required
+                min="0"
+                step="0.01"
+                placeholder="29.00"
+                className={inputClass}
+              />
+            </div>
+            <div>
+              <label className={labelClass}>Originalpreis (€) — optional</label>
+              <input
+                type="number"
+                name="original_price"
+                value={form.original_price}
+                onChange={handleChange}
+                min="0"
+                step="0.01"
+                placeholder="z.B. 49.00 für Rabatt"
+                className={inputClass}
+              />
+              <p className="text-[11px] text-muted/70 font-body mt-1">
+                Wenn höher als Preis: Rabatt-Badge erscheint automatisch.
+              </p>
+            </div>
           </div>
 
           {/* Size & Category */}
@@ -445,7 +473,13 @@ export default function AdminPage() {
                         {product.title}
                       </p>
                       <p className="text-xs text-muted font-body mt-0.5">
-                        {product.price?.toFixed(2)} € · {product.size} · {product.category} ·{' '}
+                        {product.price?.toFixed(2)} €
+                        {product.original_price && product.original_price > product.price && (
+                          <span className="ml-1 text-blush font-medium">
+                            (statt {product.original_price.toFixed(2)} €)
+                          </span>
+                        )}
+                        {' '}· {product.size} · {product.category} ·{' '}
                         <span className="capitalize">{product.status}</span>
                       </p>
                     </div>

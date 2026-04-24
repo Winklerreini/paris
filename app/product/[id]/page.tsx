@@ -5,7 +5,7 @@ import { useParams, useRouter } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import Header from '@/components/Header';
-import { supabase, type Product } from '@/lib/supabase';
+import { supabase, getDiscountPercent, formatEuro, type Product } from '@/lib/supabase';
 
 export default function ProductDetail() {
   const params = useParams();
@@ -134,9 +134,27 @@ export default function ProductDetail() {
               {product.title}
             </h1>
 
-            <p className="font-body text-3xl font-light text-charcoal mt-2 mb-6">
-              {product.price.toFixed(2).replace('.', ',')} €
-            </p>
+            {(() => {
+              const discountPercent = getDiscountPercent(product);
+              const hasDiscount = discountPercent > 0;
+              return (
+                <div className="flex items-baseline gap-3 mt-2 mb-6 flex-wrap">
+                  <p className={`font-body text-3xl font-light ${hasDiscount ? 'text-blush' : 'text-charcoal'}`}>
+                    {formatEuro(product.price)}
+                  </p>
+                  {hasDiscount && product.original_price && (
+                    <>
+                      <p className="font-body text-lg text-muted line-through">
+                        {formatEuro(product.original_price)}
+                      </p>
+                      <span className="px-2 py-0.5 text-[11px] tracking-widest uppercase font-body bg-blush text-cream font-semibold">
+                        −{discountPercent}%
+                      </span>
+                    </>
+                  )}
+                </div>
+              );
+            })()}
 
             <p className="font-body text-sm text-muted leading-relaxed mb-8">
               {product.description}

@@ -9,6 +9,7 @@ create table if not exists products (
   title text not null,
   description text,
   price numeric(10, 2) not null,
+  original_price numeric(10, 2),
   size text not null,
   category text not null,
   gender text check (gender in ('Dame', 'Herr', 'Unisex')) default 'Unisex',
@@ -17,6 +18,9 @@ create table if not exists products (
   image_url text default '',
   created_at timestamptz default now()
 );
+
+-- Migration für bestehende Tabellen (falls original_price-Spalte fehlt):
+alter table products add column if not exists original_price numeric(10, 2);
 
 -- 2. Row Level Security aktivieren
 alter table products enable row level security;

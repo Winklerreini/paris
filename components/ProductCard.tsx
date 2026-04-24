@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
-import type { Product } from '@/lib/supabase';
+import { getDiscountPercent, formatEuro, type Product } from '@/lib/supabase';
 
 interface ProductCardProps {
   product: Product;
@@ -42,6 +42,9 @@ export default function ProductCard({ product, index = 0 }: ProductCardProps) {
       ? 'Reserviert'
       : null;
 
+  const discountPercent = getDiscountPercent(product);
+  const hasDiscount = discountPercent > 0;
+
   return (
     <Link
       href={`/product/${product.id}`}
@@ -76,6 +79,13 @@ export default function ProductCard({ product, index = 0 }: ProductCardProps) {
           </div>
         )}
 
+        {/* Discount badge */}
+        {!statusLabel && hasDiscount && (
+          <div className="absolute top-3 left-3 px-2 py-1 text-[11px] tracking-widest uppercase font-body bg-blush text-cream font-semibold">
+            −{discountPercent}%
+          </div>
+        )}
+
         {/* Condition badge */}
         <div className="absolute top-3 right-3 px-2 py-1 text-xs tracking-widest uppercase font-body bg-cream/90 text-charcoal">
           {product.condition}
@@ -104,9 +114,16 @@ export default function ProductCard({ product, index = 0 }: ProductCardProps) {
           {product.title}
         </h3>
         <div className="flex items-center justify-between">
-          <span className="font-body text-base font-medium text-charcoal">
-            {product.price.toFixed(2).replace('.', ',')} €
-          </span>
+          <div className="flex items-baseline gap-2">
+            <span className={`font-body text-base font-medium ${hasDiscount ? 'text-blush' : 'text-charcoal'}`}>
+              {formatEuro(product.price)}
+            </span>
+            {hasDiscount && product.original_price && (
+              <span className="font-body text-xs text-muted line-through">
+                {formatEuro(product.original_price)}
+              </span>
+            )}
+          </div>
           <span className="font-body text-xs text-muted uppercase tracking-wider">
             Gr. {product.size}
           </span>
